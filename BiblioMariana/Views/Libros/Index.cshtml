@@ -1,0 +1,47 @@
+﻿@model IEnumerable<BiblioMariana.Models.Libro>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Lista de Libros</h2>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="busqueda" class="form-control" placeholder="Buscar por título o autor..." />
+    <button type="submit" class="btn btn-primary mt-2">Buscar</button>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">➕ Crear Nuevo</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>LibroId</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Género</th>
+            <th>Año</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LibroId</td>
+                <td>@item.Titulo</td>
+                <td>@item.Autor</td>
+                <td>@item.Genero</td>
+                <td>@item.AnioPublicacion</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.LibroId" class="btn btn-warning btn-sm"> Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.LibroId" class="btn btn-danger btn-sm"> Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

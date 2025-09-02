@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BiblioMariana.Models.Prestamo>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Lista de Préstamos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Préstamo</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>LibroId</th>
+            <th>Libro</th>
+            <th>Usuario</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Devolución</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LibroId</td>
+                <td>@item.Libro?.Titulo</td>
+                <td>@item.Usuario?.Nombre</td>
+                <td>@item.FechaInicio.ToShortDateString()</td>
+                <td>@(item.FechaFin?.ToShortDateString() ?? "Pendiente")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.PrestamoId" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.PrestamoId" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
